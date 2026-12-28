@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StatusTimer for monday.com — Privacy, Security, Terms &amp; Support</title>
+  <style>
+    :root { --indigo: #4e54c8; --teal: #00ca72; --text: #323338; --muted: #676879; --bg: #f6f7fb; --card: #fff; --border: #d0d4e4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #4e54c8 0%, #0073ea 60%, #00ca72 100%); color: #fff; padding: 44px 20px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.94; font-size: 1.05rem; }
+    nav { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 20px; text-align: center; position: sticky; top: 0; }
+    nav a { color: var(--indigo); text-decoration: none; margin: 0 14px; font-weight: 600; font-size: 0.95rem; }
+    main { max-width: 860px; margin: 28px auto; padding: 0 16px 48px; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px 28px; margin-bottom: 20px; }
+    h2 { margin-top: 0; color: var(--indigo); font-size: 1.35rem; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; padding: 4px 12px; border-radius: 12px; font-size: 0.82rem; margin-top: 10px; }
+    code { background: #eceff8; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StatusTimer — Numeric Time in Status &amp; SLA for monday.com</h1>
+    <p>True summable hours &amp; minutes, Business Hours math, SLA breach alerts &amp; Numbers column sync — 100% monday.com CDN</p>
+    <span class="badge">Zero External Servers · Zero Data Egress</span>
+  </header>
+  <nav>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#security">Security</a>
+    <a href="#terms">Terms of Use</a>
+    <a href="#support">Support</a>
+  </nav>
+  <main>
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective date:</strong> December 28, 2026 &nbsp;|&nbsp; <strong>Vendor:</strong> SimpleApps</p>
+      <p>StatusTimer runs 100% inside your monday.com browser session and <strong>monday.com Apps CDN / Instance Storage</strong>. SimpleApps operates zero external servers, databases, or third-party telemetry.</p>
+      <ul>
+        <li><strong>Data processed:</strong> Board column metadata, item IDs/names, and status change timestamps from monday.com <code>activity_logs</code> are computed locally in memory to produce numeric durations. Only your selected column mapping, SLA thresholds, and Business Hours preferences are saved inside <code>monday.storage.instance</code>.</li>
+        <li><strong>Zero data egress:</strong> No board data ever leaves monday.com infrastructure.</li>
+        <li><strong>Deletion:</strong> Removing the view or uninstalling StatusTimer removes access and instance settings per monday.com platform lifecycle. Contact <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a> for privacy inquiries.</li>
+      </ul>
+    </section>
+    <section id="security">
+      <h2>Security</h2>
+      <ul>
+        <li>Hosted exclusively on <strong>monday.com CDN Hosting</strong> with zero backend outbound network calls.</li>
+        <li>Uses scoped <code>monday-sdk-js</code> queries strictly on the active board/item.</li>
+        <li>CSV exports neutralize spreadsheet formula injection and output pure numeric cells for Excel, Power BI, and Looker Studio.</li>
+      </ul>
+    </section>
+    <section id="terms">
+      <h2>Terms of Use</h2>
+      <p>By installing <strong>StatusTimer</strong>, you agree to these terms:</p>
+      <ul>
+        <li><strong>Subscription &amp; Billing:</strong> Managed via monday.com Marketplace built-in monetization. Free tier tracks up to 25 items; Pro (\$12/mo flat per account, unlimited users) unlocks unlimited items, Business Hours mode, native Numbers column sync, and CSV export.</li>
+        <li><strong>Service Provided "As Is":</strong> Availability depends on monday.com API and platform uptime. SimpleApps is not liable for indirect or consequential damages.</li>
+      </ul>
+    </section>
+    <section id="support">
+      <h2>Support &amp; Documentation</h2>
+      <p>Need help or want to suggest a feature? Email <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a> (typical response: 1–2 business days).</p>
+      <ol>
+        <li>Add the <strong>StatusTimer</strong> Board View to analyze cycle time, bottleneck stages, and SLA breaches across any Status column in pure numeric hours or minutes.</li>
+        <li>Optional: select a native <strong>Numbers</strong> column and click <strong>Sync to Numbers</strong> so monday.com dashboards and rollups sum durations natively.</li>
+        <li>Add the <strong>StatusTimer</strong> Item View to inspect any single item's complete status timeline.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>&copy; 2026 SimpleApps &middot; <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a></footer>
+</body>
+</html>
