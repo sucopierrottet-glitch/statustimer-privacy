@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StatusTimer — Interactive Demo Walkthrough</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
+    header { padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
+    header a { color: #818cf8; text-decoration: none; font-weight: 600; }
+    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; }
+    .stage { width: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.45); border: 1px solid #334155; background: #1e293b; }
+    .stage img { width: 100%; display: block; aspect-ratio: 2 / 1; object-fit: cover; }
+    .caption { padding: 16px 22px; background: #111827; font-size: 16px; line-height: 1.5; }
+    .controls { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+    button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+    button.active { background: #4e54c8; border-color: #4e54c8; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>StatusTimer for monday.com</strong> &middot; Demo Walkthrough</div>
+    <a href="index.html">Privacy, Pricing &amp; Docs &rarr;</a>
+  </header>
+  <main>
+    <div class="stage">
+      <img id="slide-img" src="gallery-1-board.png" alt="StatusTimer walkthrough slide" />
+      <div class="caption" id="slide-cap"></div>
+    </div>
+    <div class="controls" id="controls"></div>
+  </main>
+  <script>
+    const slides = [
+      { img: 'gallery-1-board.png', label: '1. Numeric Analytics', cap: 'Install StatusTimer and open the Board View to view pure decimal hours/minutes, SLA breaches, and bottleneck rankings — ready for BI and native Numbers sync.' },
+      { img: 'gallery-2-item.png', label: '2. Item Timeline', cap: 'Open any item to inspect its exact 17-digit timestamp history across Business Hours (excluding nights and weekends) with instant SLA breach alerts.' },
+      { img: 'gallery-3-ai.png', label: '3. Native monday AI', cap: 'Click Analyze with monday AI for an instant 3-point SLA & Bottleneck Coach digest powered by native monday.com AI Gateway (run_prompt / AI:Consume).' },
+    ];
+    let idx = 0, timer = null;
+    const img = document.getElementById('slide-img');
+    const cap = document.getElementById('slide-cap');
+    const controls = document.getElementById('controls');
+    function show(i) {
+      idx = (i + slides.length) % slides.length;
+      img.src = slides[idx].img;
+      cap.textContent = slides[idx].cap;
+      document.querySelectorAll('button.step').forEach((b, bi) => b.classList.toggle('active', bi === idx));
+    }
+    slides.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'step';
+      btn.textContent = s.label;
+      btn.onclick = () => { show(i); if (timer) { clearInterval(timer); timer = setInterval(() => show(idx + 1), 6000); } };
+      controls.appendChild(btn);
+    });
+    show(0);
+    timer = setInterval(() => show(idx + 1), 6000);
+  </script>
+</body>
+</html>
